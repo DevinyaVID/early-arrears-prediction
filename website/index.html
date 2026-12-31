@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Early arrears review | Applied AI Deployment</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f6f7;
+        color: #112d41;
+        font:
+          1rem/1.55 "Segoe UI",
+          system-ui,
+          sans-serif;
+      }
+      main,
+      nav {
+        width: min(1160px, 92vw);
+        margin: auto;
+      }
+      header {
+        border-bottom: 1px solid #d8e2e6;
+        background: white;
+      }
+      nav,
+      .heading,
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      nav {
+        min-height: 72px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.08rem;
+        font-weight: 720;
+        letter-spacing: -0.3px;
+      }
+      svg {
+        display: block;
+      }
+      .meta,
+      small {
+        font-size: 0.9rem;
+        color: #526878;
+      }
+      .meta {
+        text-align: right;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+        line-height: 1.12;
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font-size: 1.24rem;
+        letter-spacing: -0.025em;
+      }
+      h3 {
+        font-size: 1rem;
+      }
+      .heading {
+        margin: 36px 0 26px;
+      }
+      .heading p {
+        max-width: 740px;
+        color: #425e70;
+        margin-top: 9px;
+      }
+      a {
+        color: #09685c;
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: #193147;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #ffbb55;
+      }
+      .download {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        line-height: 1.2;
+        border-radius: 8px;
+        padding: 16px 20px;
+        background: #076457;
+        color: white;
+        text-decoration: none;
+        font-weight: 650;
+      }
+      .download:hover {
+        color: white;
+        background: #04463e;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 2.1fr) minmax(285px, 1fr);
+        align-items: start;
+        gap: 22px;
+      }
+      .box,
+      .docs {
+        background: white;
+        border-radius: 14px;
+        border: 1px solid #d7e1e6;
+        overflow: hidden;
+      }
+      video {
+        width: 100%;
+        aspect-ratio: 1.6;
+        background: #0a2032;
+        display: block;
+      }
+      .top {
+        padding: 17px 23px;
+      }
+      .top span {
+        font-size: 0.92rem;
+        color: #475f72;
+      }
+      .chapters {
+        padding: 6px 12px 10px;
+      }
+      button {
+        background: transparent;
+        font: inherit;
+        display: flex;
+        border: none;
+        color: #17384d;
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: left;
+        padding: 10px 12px;
+        width: 100%;
+        gap: 19px;
+        align-items: center;
+      }
+      button:hover {
+        background: #f0f6f7;
+      }
+      button span {
+        font-size: 0.9rem;
+        min-width: 45px;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: #486375;
+      }
+      button.current {
+        background: #e1f3ec;
+        color: #045e51;
+        font-weight: 650;
+      }
+      button.current span {
+        color: inherit;
+      }
+      .foot {
+        padding: 16px 24px;
+        border-top: 1px solid #e3e9ec;
+        color: #435e71;
+        font-size: 0.94rem;
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #146553;
+        font-size: 0.91rem;
+        font-weight: 650;
+      }
+      .status i {
+        display: grid;
+        place-items: center;
+        color: #146553;
+        border-radius: 100%;
+        width: 21px;
+        height: 21px;
+        background: #dff1ec;
+        font-style: normal;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 19px 23px;
+        gap: 8px;
+      }
+      .stats div + div {
+        border-left: 1px solid #dfe6e9;
+        padding-left: 20px;
+      }
+      .stats b,
+      .stats small {
+        display: block;
+      }
+      .stats b {
+        font-size: 1.52rem;
+        letter-spacing: -0.04em;
+      }
+      .metrics {
+        display: flex;
+        gap: 14px;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      .docs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 24px;
+        padding: 24px;
+      }
+      .docs > div {
+        padding: 0 15px;
+      }
+      .docs > div + div {
+        border-left: 1px solid #dce5e9;
+        padding-left: 30px;
+      }
+      .docs a {
+        display: block;
+        margin-top: 10px;
+      }
+      .docs h3 {
+        font-size: 1.08rem;
+        margin-bottom: 15px;
+      }
+      footer {
+        font-size: 0.92rem;
+        color: #526878;
+        padding: 20px 0 36px;
+      }
+      @media (max-width: 880px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .heading {
+          flex-wrap: wrap;
+        }
+        .docs {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .docs > div,
+        .docs > div + div {
+          padding: 0;
+          border: 0;
+        }
+        .heading {
+          margin-top: 24px;
+        }
+        .top {
+          padding: 14px 17px;
+        }
+        .foot {
+          padding: 15px 17px;
+        }
+        .stats {
+          padding: 14px 17px;
+        }
+        .stats div + div {
+          padding-left: 10px;
+        }
+        .stats b {
+          font-size: 1.28rem;
+        }
+        nav {
+          min-height: 68px;
+        }
+        .meta {
+          max-width: 170px;
+        }
+        .heading p {
+          font-size: 1rem;
+        }
+        .brand {
+          line-height: 1.15;
+        }
+        .brand svg {
+          flex-shrink: 0;
+        }
+        .top h2 {
+          font-size: 1.15rem;
+        }
+      }
+      @media (max-width: 540px) {
+        .top {
+          flex-wrap: wrap;
+          gap: 5px;
+        }
+        .stats small {
+          font-size: 0.88rem;
+        }
+        .meta {
+          max-width: 120px;
+          font-size: 0.85rem;
+        }
+        .brand {
+          font-size: 1rem;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+        .stats b {
+          font-size: 1.2rem;
+        }
+        .download {
+          padding: 14px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#0c6156" />
+            <path
+              d="M9 24V18M15 24V13M21 24V8M27 24v-9"
+              stroke="#9eedd7"
+              stroke-width="3.4"
+              stroke-linecap="round"
+            /></svg
+          >Applied AI Deployment
+        </div>
+        <div class="meta">University of Moratuwa</div>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>Early arrears review</h1>
+          <p>
+            Which overdue instalments need attention first? See how a model
+            prioritises cases and a language model helps prepare a handover for
+            an officer.
+          </p>
+        </div>
+        <a class="download" download href="ArrearsReview_Cloud.zip"
+          ><svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          >Download project</a
+        >
+      </div>
+      <div class="hero">
+        <div class="box">
+          <div class="top">
+            <h2>Recorded cloud run</h2>
+            <span>1 min 56 sec &nbsp; · &nbsp; On-screen captions</span>
+          </div>
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="poster.jpg"
+            aria-label="Recorded deployment demonstration with on-screen captions"
+            id="player"
+            src="evidence/Arrears_Cloud_Demo.mp4"
+          ></video>
+          <div class="top">
+            <div class="status"><i>✓</i> Temporary model removed</div>
+            <a href="evidence/Arrears_Cloud_Demo.mp4" download>Save MP4</a>
+          </div>
+        </div>
+        <div>
+          <div class="box">
+            <div class="top"><h2>Jump to a check</h2></div>
+            <div class="chapters">
+              <button class="current" data-t="0">
+                <span>00:00</span>Review workflow
+              </button>
+              <button data-t="8.1"><span>00:08</span>Authentication</button>
+              <button data-t="15.8">
+                <span>00:16</span>Approval and release
+              </button>
+              <button data-t="26.9"><span>00:27</span>Priority handover</button>
+              <button data-t="44.9"><span>00:45</span>Routine handover</button>
+              <button data-t="64.1"><span>01:04</span>Invented promise</button>
+              <button data-t="78.6"><span>01:19</span>Provider timeout</button>
+              <button data-t="93.2"><span>01:33</span>Scoring failure</button>
+              <button data-t="107.5"><span>01:47</span>Rollback plan</button>
+            </div>
+            <div class="foot">
+              The two handovers used the live provider. The three faults were
+              injected deliberately.
+            </div>
+          </div>
+          <div class="box stats" style="margin-top: 16px">
+            <div><small>Test cases</small><b>600</b></div>
+            <div><small>Recall</small><b>85%</b></div>
+            <div><small>Precision</small><b>68%</b></div>
+          </div>
+        </div>
+      </div>
+      <section class="docs">
+        <div>
+          <h3>Project documents</h3>
+          <a href="docs/Technical_Decision_Note.pdf">Decision note · PDF</a
+          ><a href="docs/Architecture.pdf">Architecture · PDF</a
+          ><a href="docs/Arrears_Proposal.docx">Proposal · Word</a>
+        </div>
+        <div>
+          <h3>Deployment evidence</h3>
+          <a href="evidence/cloud/pipeline.json">Training and evaluation</a
+          ><a href="evidence/local/gate.json">Local rejection test</a
+          ><a href="evidence/cloud/trace.json">Approved model and release</a>
+        </div>
+        <div>
+          <h3>Safety evidence</h3>
+          <a href="evidence/local/prompt.json">Filtered prompt</a
+          ><a href="evidence/cloud/normal.json">Validated handover</a
+          ><a href="evidence/cloud/promise.json">Blocked promise</a>
+        </div>
+      </section>
+      <footer>
+        Private archive &nbsp; · &nbsp; Synthetic cases only &nbsp; · &nbsp; No
+        customer contact
+      </footer>
+    </main>
+    <script>
+      const v = document.getElementById("player"),
+        chapters = [...document.querySelectorAll("button[data-t]")];
+      function mark() {
+        let cur = chapters
+          .filter((b) => v.currentTime >= Number(b.dataset.t))
+          .pop();
+        chapters.forEach((b) => b.classList.toggle("current", b === cur));
+      }
+      for (const button of chapters)
+        button.onclick = () => {
+          v.currentTime = Number(button.dataset.t);
+          mark();
+          v.play().catch(() => {});
+        };
+      v.ontimeupdate = mark;
+    </script>
+  </body>
+</html>

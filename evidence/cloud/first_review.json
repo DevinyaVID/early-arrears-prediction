@@ -1,0 +1,37 @@
+{
+  "url": "https://early-arrears-review-d7.wryalpaca128.chatgpt.site/api/review",
+  "method": "POST",
+  "authenticated_request": true,
+  "status": 200,
+  "date": "Thu, 31 Dec 2026 02:50:47 GMT",
+  "latency_ms": 6610,
+  "result": {
+    "scenario": "normal",
+    "version": "lr-300c5a436ff5c917",
+    "hash": "300c5a436ff5c917410ad443d9fd576efcecdfabfdb3a906094ca491a6caf36d",
+    "job": "ad424c4b-e00c-41b0-9938-94ef3cf9f33d",
+    "request": "ef763de6-986a-46eb-a6d4-829f6f1d6e81",
+    "at": "2026-12-31T02:50:44.922Z",
+    "runtime": "8ed737fb6dc68bdebc7540d3ec5bea2536ba6d44c8030f9780d09864353c7ba5",
+    "score": {
+      "score": 0.9353564037114793,
+      "cutoff": 0.35,
+      "priority": true
+    },
+    "note": {
+      "facts": {
+        "days_overdue": 7,
+        "late_count": 5,
+        "payment": "partial",
+        "priority": true
+      },
+      "mode": "live",
+      "model": "tinyllama",
+      "http": 200,
+      "status": "VALIDATED",
+      "providerTime": "2026-12-31T02:50:47.587542704Z",
+      "lead": "payment",
+      "draft": "The current instalment is partly paid. 5 of the last 6 instalments were late. Review the repayment history first."
+    }
+  }
+}

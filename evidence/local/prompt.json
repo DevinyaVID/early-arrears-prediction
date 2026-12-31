@@ -1,0 +1,30 @@
+{
+  "source": "local test intercept of outbound request before network I/O",
+  "url": "https://mlvoca.com/api/generate",
+  "body": {
+    "model": "tinyllama",
+    "stream": false,
+    "system": "You edit internal handover notes. Select a concise fact to lead the note. Output only the specified JSON.",
+    "prompt": "This fictional instalment is overdue. Choose history when repeated delays matter, payment when payment progress matters. Choose a lead for the officer. Answer {\"lead\":\"history\"} or {\"lead\":\"payment\"}. Facts {\"days_overdue\":7,\"late_count\":5,\"payment\":\"partial\",\"priority\":true}",
+    "format": {
+      "type": "object",
+      "properties": {
+        "lead": {
+          "type": "string",
+          "enum": [
+            "history",
+            "payment"
+          ]
+        }
+      },
+      "required": [
+        "lead"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0,
+      "num_predict": 40
+    }
+  }
+}

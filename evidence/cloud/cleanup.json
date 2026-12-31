@@ -1,0 +1,22 @@
+{
+  "url": "https://early-arrears-review-d7.wryalpaca128.chatgpt.site/api/cleanup",
+  "method": "POST",
+  "authenticated_request": true,
+  "status": 200,
+  "date": "Thu, 31 Dec 2026 02:59:04 GMT",
+  "latency_ms": 6245,
+  "result": {
+    "action": "remove",
+    "before": [
+      "early-arrears/active",
+      "early-arrears/approval/lr-300c5a436ff5c917",
+      "early-arrears/pipelines/c0183803-82eb-42eb-b6e5-b358d44ae1d1",
+      "early-arrears/registry/lr-300c5a436ff5c917",
+      "early-arrears/release/ad424c4b-e00c-41b0-9938-94ef3cf9f33d"
+    ],
+    "after": [],
+    "version": "lr-300c5a436ff5c917",
+    "job": "ad424c4b-e00c-41b0-9938-94ef3cf9f33d",
+    "at": "2026-12-31T02:59:04.251Z"
+  }
+}

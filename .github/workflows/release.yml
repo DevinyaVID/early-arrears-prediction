@@ -1,0 +1,43 @@
+name: Deploy an approved arrears version
+"on":
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact approved model version from the training report
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: private-arrears-release
+  cancel-in-progress: false
+jobs:
+  verify-and-release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: private-demo
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check the requested release and run the same deployment entry point
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+          REVIEW_URL: ${{ vars.REVIEW_URL }}
+          REVIEW_SERVICE_TOKEN: ${{ secrets.REVIEW_SERVICE_TOKEN }}
+        run: python -m ops.ci
+      - uses: actions/upload-artifact@v7
+        with:
+          name: approved-release
+          path: |
+            evidence/cloud/release.json
+            evidence/cloud/active.json
+          if-no-files-found: error
+          retention-days: 3

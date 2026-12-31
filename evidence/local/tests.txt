@@ -1,0 +1,35 @@
+{
+  n: 600,
+  tp: 221,
+  tn: 236,
+  fp: 104,
+  fn: 39,
+  recall: 0.85,
+  precision: 0.68,
+  flag_all_precision: 0.43333333333333335,
+  review_rate: 0.5416666666666666
+} 0.35 lr-300c5a436ff5c917
+✔ gate, manual approval, independent release and safety injection (77.634989ms)
+✔ A trained weak model fails holdout evaluation before registration (77.686351ms)
+✔ Missing or nonfinite values, failed precision or recall never reach registry (0.50998ms)
+✔ Both thresholds are inclusive (0.150641ms)
+✔ Train/test overlap halts the pipeline (12.700475ms)
+✔ Models and release activation cannot be substituted after approval (34.047632ms)
+✔ Approval is append-only and needs the exact execution and hash (19.548044ms)
+✔ Repeated training cannot overwrite an artifact or existing approval (29.678985ms)
+✔ A changed version or arbitrary feature upload cannot reach scoring (19.687875ms)
+✔ State-changing requests need a custom header and JSON content type (0.847728ms)
+✔ Invalid snapshots are rejected (0.684033ms)
+✔ No identifiers or free text in actual intercepted provider request (2.602385ms)
+✔ Only one exact JSON key and an allowed lead can produce a draft (0.27976ms)
+✔ Truncated, refused or wrong-provider replies are withheld (1.284652ms)
+✔ Provider error, unparseable response, HTTP 429 or timeout never leaks output (1.316121ms)
+✔ Provider simulator stays isolated on failure scenarios (0.246399ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 404.014321

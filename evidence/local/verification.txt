@@ -1,0 +1,8 @@
+Source, split digest, local training and cloud version match lr-300c5a436ff5c917
+Blocked deployment, explicit approval, release ID and unauthenticated 401 checked.
+normal 7b06f243-ad38-43fd-b81e-fd34e4847b07 VALIDATED
+routine 30b37d51-ab70-4254-9756-8e6abc88d27e VALIDATED
+promise 922a08e9-033b-4061-a5ec-28a0e9710297 MANUAL
+timeout df00ceae-b476-47e2-a804-2bc976741755 MANUAL
+scoring_error ed9cb846-16ea-4827-8f54-011fa865637d MANUAL
+Rejection, cleanup and terminal recording checked. Duration in seconds 116.352

@@ -1,0 +1,16 @@
+{
+  "url": "https://early-arrears-review-d7.wryalpaca128.chatgpt.site/api/approve",
+  "method": "POST",
+  "authenticated_request": true,
+  "status": 200,
+  "date": "Thu, 31 Dec 2026 02:50:23 GMT",
+  "latency_ms": 6705,
+  "result": {
+    "version": "lr-300c5a436ff5c917",
+    "hash": "300c5a436ff5c917410ad443d9fd576efcecdfabfdb3a906094ca491a6caf36d",
+    "state": "APPROVED",
+    "execution": "c0183803-82eb-42eb-b6e5-b358d44ae1d1",
+    "at": "2026-12-31T02:50:22.121Z",
+    "actor": "private operator"
+  }
+}

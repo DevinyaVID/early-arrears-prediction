@@ -1,0 +1,15 @@
+{
+  "id": "appgdep_6b35c296e4888191850995e78ad7e9db",
+  "project_id": "appgprj_6b35c177eff081919ecde5ffb4042f8b",
+  "title": "Early arrears review",
+  "version_id": "appgprj_6b35c177eff081919ecde5ffb4042f8b~appgver_434ff3d5740481918a9178995dde6035",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://early-arrears-review-d7.wryalpaca128.chatgpt.site",
+  "has_mcp": false,
+  "provider_deployment_id": "release---6b35c296e4888191850995e78ad7e9db",
+  "failure_message": null,
+  "env_set_revision": 0,
+  "updated_at": "2026-12-31T02:49:07.874105+00:00",
+  "source_commit": "3bd9dcbd89da5fbed9a898116ecbd2a5a9f07c63"
+}

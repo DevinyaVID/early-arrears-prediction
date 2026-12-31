@@ -1,0 +1,46 @@
+[
+  {
+    "source": "local holdout evaluation",
+    "mode": "unaltered",
+    "cutoff": 0.35,
+    "metrics": {
+      "n": 600,
+      "tp": 221,
+      "tn": 236,
+      "fp": 104,
+      "fn": 39,
+      "recall": 0.85,
+      "precision": 0.68,
+      "flag_all_precision": 0.43333333333333335,
+      "review_rate": 0.5416666666666666
+    },
+    "limits": {
+      "recall": 0.75,
+      "precision": 0.5
+    },
+    "state": "PENDING_APPROVAL",
+    "registration_calls": 1
+  },
+  {
+    "source": "local holdout evaluation",
+    "mode": "flip only training labels",
+    "cutoff": 0.01,
+    "metrics": {
+      "n": 600,
+      "tp": 260,
+      "tn": 0,
+      "fp": 340,
+      "fn": 0,
+      "recall": 1,
+      "precision": 0.43333333333333335,
+      "flag_all_precision": 0.43333333333333335,
+      "review_rate": 1
+    },
+    "limits": {
+      "recall": 0.75,
+      "precision": 0.5
+    },
+    "state": "REJECTED",
+    "registration_calls": 0
+  }
+]

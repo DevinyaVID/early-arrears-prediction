@@ -1,0 +1,31 @@
+{
+  "url": "https://early-arrears-review-d7.wryalpaca128.chatgpt.site/api/deploy",
+  "method": "POST",
+  "authenticated_request": true,
+  "status": 200,
+  "date": "Thu, 31 Dec 2026 02:50:35 GMT",
+  "latency_ms": 6457,
+  "result": {
+    "version": "lr-300c5a436ff5c917",
+    "hash": "300c5a436ff5c917410ad443d9fd576efcecdfabfdb3a906094ca491a6caf36d",
+    "approval": "2026-12-31T02:50:22.121Z",
+    "job": "ad424c4b-e00c-41b0-9938-94ef3cf9f33d",
+    "runtime": "8ed737fb6dc68bdebc7540d3ec5bea2536ba6d44c8030f9780d09864353c7ba5",
+    "probes": [
+      {
+        "name": "priority",
+        "score": 0.9353564037114793,
+        "cutoff": 0.35,
+        "priority": true
+      },
+      {
+        "name": "routine",
+        "score": 0.01529261623610607,
+        "cutoff": 0.35,
+        "priority": false
+      }
+    ],
+    "at": "2026-12-31T02:50:33.052Z",
+    "previous": null
+  }
+}
